@@ -1,0 +1,21 @@
+// Scroll Reveal Animation
+const reveals = document.querySelectorAll(".reveal");
+
+function revealElements() {
+  for (let i = 0; i < reveals.length; i++) {
+    let windowHeight = window.innerHeight;
+    let elementTop = reveals[i].getBoundingClientRect().top;
+    let elementVisible = 150;
+
+    if (elementTop < windowHeight - elementVisible) {
+      reveals[i].classList.add("active");
+    } else {
+      reveals[i].classList.remove("active"); // optional agar chhupana ho toh
+    }
+  }
+}
+
+// Page load hone par bhi run karo
+window.addEventListener("load", revealElements);
+// Scroll pe run karo
+window.addEventListener("scroll", revealElements);
